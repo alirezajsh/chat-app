@@ -19,6 +19,8 @@ export default function Home() {
   const [page, setPage] = useState('Chat');
   const [message, setMessage] = useState('');
   const [receiverId, setReceiverId] = useState('');
+  const [name, setName] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
   type Chat = { fullName: string; lastMessage: string };
   const [chats, setChats] = useState<Chat[]>([]);
 
@@ -35,9 +37,9 @@ export default function Home() {
       <h2>About us</h2>
       <p>we attemp to make easier sending the message to Your friand.</p>
       <h2>Connact with us</h2>
-      <input type="text" placeholder="name"/>
-      <input type="text" placeholder="your phone number"/>
-      <input type="text" placeholder="why do you want to connact with us"/>
+      <input type="text" placeholder="name" onChange={(e) => setName(e.target.value)}/>
+      <input type="text" placeholder="your phone number" onChange={(e) => setPhoneNumber(e.target.value)}/>
+      <input type="text" placeholder="why do you want to connact with us" onChange={(e) => setMessage(e.target.value)}/>
       </>
     }else if(page === 'profile'){
       
@@ -46,7 +48,7 @@ export default function Home() {
         <div>
           <h1>Send a Message</h1>
           <input type="text" placeholder="Receiver ID"/>
-          <textarea name="" id="">متن خود را وارد کنید ...</textarea>
+          <textarea name="" id="" placeholder="متن خود را وارد کنید ..."/>
           <button ></button>
         </div>
       )
@@ -62,7 +64,7 @@ export default function Home() {
   }
   return (
     <>
-      <header className="flex-8 ">
+      <header className="flex gap-[10px]">
           <span onClick={()=>setPage('Chat')}>Chat</span>
           <span onClick={()=>setPage('profile')}>profile</span>
           <span onClick={()=>setPage('send-message')}>send message</span>
