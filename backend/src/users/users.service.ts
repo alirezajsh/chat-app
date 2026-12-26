@@ -1,8 +1,8 @@
 import { Injectable, ConflictException, NotFoundException } from '@nestjs/common';
-import * as bcrypt from 'bcryptjs';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { LoginAuthDto } from '../auth/dto/login-auth.dto.js';
 
 @Injectable()
 export class UsersService {
@@ -22,13 +22,12 @@ export class UsersService {
       throw new ConflictException('User already exists');
     }
 
-    const hashedPassword = await bcrypt.hash(createUserDto.password, 10);
 
     const newUser = await this.prisma.user.create({
       data: {
         email: createUserDto.email,
         username: createUserDto.username,
-        password: hashedPassword,
+        password: createUserDto.password,
         name: createUserDto.name || createUserDto.username,
       },
       select: {
@@ -40,30 +39,20 @@ export class UsersService {
       },
     });
 
-    return newUser;
+    return true;
   }
 
-  async isValidUser(createUserDto: CreateUserDto) {
+  async isValidUser(loginAuthDto: LoginAuthDto) {
     const user = await this.prisma.user.findUnique({
-      where: { email: createUserDto.email },
+      where: { email: loginAuthDto.email },
     });
 
     if (!user) return false;
 
-    return bcrypt.compare(createUserDto.password, user.password);
+    return loginAuthDto.password===user.password;
   }
 
-  findAll() {
-    return this.prisma.user.findMany({
-      select: {
-        id: true,
-        email: true,
-        username: true,
-        name: true,
-        createdAt: true,
-      },
-    });
-  }
+  
 
   findOne(id: number) {
     return this.prisma.user.findUnique({
