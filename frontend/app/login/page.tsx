@@ -29,7 +29,7 @@ export default function Login() {
       }
 
       const data = await res.json();
-      console.log('پاسخ سرور:', data);
+      console.log('جواب', data)
       setMessage('ورود موفق بود ');
     } catch (error) {
       console.error('خطا:', error);
@@ -62,7 +62,7 @@ export default function Login() {
           {loading ? 'در حال ارسال...' : 'send'}
         </button>
 
-        {message && <p>{message}</p>}
+        {message && <p className='bg-red-600'>{message}</p>}
       </div>
     </div>
   );
