@@ -3,8 +3,29 @@
 import Image from "next/image";
 import { useState } from "react";
 
+
+function ChatCart({ fullName, lastMessage }: { fullName: string; lastMessage: string }){
+  return (
+    <div className="flex flex-col h-[50px] gap-[3px] overflow-hidden">
+      <span className="text-black text-[16px]">{fullName}</span>
+      <span className="text-gray-500 text-[10px]">{lastMessage}</span>
+    </div>
+  )
+}
+
+
+
 export default function Home() {
   const [page, setPage] = useState('Chat');
+  const [message, setMessage] = useState('');
+  const [receiverId, setReceiverId] = useState('');
+  type Chat = { fullName: string; lastMessage: string };
+  const [chats, setChats] = useState<Chat[]>([]);
+
+
+  const sendMessage = () => {
+
+  }
   const showPage = () => {
     if(page === 'Chat'){
       return <>
@@ -20,6 +41,23 @@ export default function Home() {
       </>
     }else if(page === 'profile'){
       
+    }else if(page === 'send-message'){
+      return (
+        <div>
+          <h1>Send a Message</h1>
+          <input type="text" placeholder="Receiver ID"/>
+          <textarea name="" id="">متن خود را وارد کنید ...</textarea>
+          <button ></button>
+        </div>
+      )
+    }else if(page === 'receive'){
+      return (
+        <div>
+          {
+            chats.map((chat, index) => (<ChatCart key={index} fullName={chat.fullName} lastMessage={chat.lastMessage}></ChatCart>))
+          }
+        </div>
+      )
     }
   }
   return (
@@ -40,3 +78,4 @@ export default function Home() {
     </>
   );
 }
+

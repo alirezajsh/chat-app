@@ -62,7 +62,7 @@ export default function Login() {
           {loading ? 'در حال ارسال...' : 'send'}
         </button>
 
-        {message && <p className='bg-red-600'>{message}</p>}
+        {message && <p className='text-red-600'>{message}</p>}
       </div>
     </div>
   );
