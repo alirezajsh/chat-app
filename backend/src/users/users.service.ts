@@ -44,14 +44,13 @@ export class UsersService {
 
   async isValidUser(loginAuthDto: LoginAuthDto) {
     const user = await this.prisma.user.findUnique({
-      where: { email: loginAuthDto.email },
+      where: { username: loginAuthDto.username },
     });
 
     if (!user) return false;
 
-    return loginAuthDto.password===user.password;
+    return loginAuthDto.password === user.password;
   }
-
   
 
   findOne(id: number) {

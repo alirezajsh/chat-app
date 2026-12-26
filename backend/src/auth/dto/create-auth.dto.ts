@@ -16,6 +16,7 @@ export class CreateAuthDto {
     name: string;
 
     @IsString()
+    @IsNotEmpty()
     @Length(3, 100)
     username: string;
 }

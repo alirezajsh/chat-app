@@ -1,13 +1,13 @@
-import { IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator';
+import { IsNotEmpty, IsString, MinLength , Length} from 'class-validator';
 
+export class LoginAuthDto {
+  @IsString()
+  @IsNotEmpty()
+  @Length(3, 100)
+  username: string;
 
-export class LoginAuthDto{
-    @IsEmail()
-    @IsNotEmpty()
-    email: string;
-
-    @IsString()
-    @IsNotEmpty()
-    @MinLength(4)
-    password: string;
+  @IsString()
+  @IsNotEmpty()
+  @MinLength(4)
+  password: string;
 }
